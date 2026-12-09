@@ -1213,14 +1213,14 @@
 
   <script>
     (function () {
-      var GA_ID = 'G-XXXXXXXXXX';
+      var GA_ID = 'G-RRCN3BFFRM';
       var consentKey = 'limpacondutas_ga4_consent';
       var banner = document.getElementById('cookie-consent');
       var accept = document.getElementById('cookie-accept');
       var refuse = document.getElementById('cookie-refuse');
 
       function loadAnalytics() {
-        if (!GA_ID || GA_ID === 'G-XXXXXXXXXX') return;
+        if (!GA_ID || GA_ID === 'G-RRCN3BFFRM') return;
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
@@ -1235,7 +1235,7 @@
       var saved = window.localStorage ? localStorage.getItem(consentKey) : null;
       if (saved === 'yes') {
         loadAnalytics();
-      } else if (!saved && banner && GA_ID !== 'G-XXXXXXXXXX') {
+      } else if (!saved && banner && GA_ID !== 'G-RRCN3BFFRM') {
         banner.classList.add('is-visible');
       }
 
