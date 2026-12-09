@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Limpeza de Condutas e Hottes de Restaurantes em Lisboa | Limpacondutas</title>
-  <meta name="description" content="Limpeza de condutas, hottes e exaustores de cozinhas profissionais em Lisboa, com relatório fotográfico, certificado para seguros, HACCP, ASAE e urgências.">
+  <meta name="description" content="Limpeza de condutas, hottes e exaustores de cozinhas profissionais em Lisboa, com relatório fotográfico, certificado para seguros, HACCP e ASAE. Atendimento a qualquer hora.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Limpacondutas">
   <meta name="theme-color" content="#ffffff">
@@ -674,6 +674,10 @@
       font-size: 0.88rem;
     }
 
+    .cookie__actions { display: flex; gap: 0.5rem; flex: 0 0 auto; }
+    .cookie .cookie__refuse { background: #fff; color: var(--steel); border-color: var(--line); box-shadow: none; }
+    .notice-call { max-width: var(--measure); margin: 0.75rem auto 1rem; font-size: 0.88rem; color: var(--steel); }
+
     .cookie.is-visible {
       display: flex;
     }
@@ -992,8 +996,8 @@
           <span>Antes e depois, para não ficar tudo na palavra de alguém.</span>
         </div>
         <div class="trust-item">
-          <strong>48h quando possível</strong>
-          <span>Resposta rápida para Lisboa, sujeita a agenda e acesso.</span>
+          <strong>Atendimento a qualquer hora</strong>
+          <span>Um assistente automático regista o pedido e a equipa dá seguimento. Lisboa, sujeito a agenda e acesso.</span>
         </div>
         <div class="trust-item">
           <strong>Fora do serviço</strong>
@@ -1155,6 +1159,7 @@
         <p class="eyebrow">Contacto directo</p>
         <h2 id="contactos-title">Certificado de limpeza de condutas: primeiro passo é ligar</h2>
         <p class="lede">Diga-nos o prazo, a localização e o tipo de cozinha. O resto organizamos consigo.</p>
+        <p class="notice-call">As chamadas são atendidas por um assistente automático (inteligência artificial) e podem ser gravadas. <a href="/politica-privacidade">Saiba como tratamos os dados</a>.</p>
         <div class="hero__actions" style="margin-left:auto;margin-right:auto;">
           <a class="button" href="tel:+351308807074" aria-label="Ligar agora">+351 308 807 074</a>
         </div>
@@ -1175,6 +1180,7 @@
         <h3>Contactos</h3>
         <ul class="footer__list">
           <li><a href="tel:+351308807074">+351 308 807 074</a></li>
+          <li>Atendimento automático, chamadas podem ser gravadas</li>
         </ul>
       </div>
       <div>
@@ -1199,8 +1205,8 @@
   </footer>
 
   <div class="cookie" id="cookie-consent" role="region" aria-label="Preferência de medição">
-    <span>Usamos GA4 apenas para medir visitas. Sem aceitar, o site funciona na mesma.</span>
-    <button type="button" id="cookie-accept">Aceitar</button>
+    <span>Usamos GA4 apenas para medir visitas. Se recusar, o site funciona na mesma.</span>
+    <span class="cookie__actions"><button type="button" id="cookie-refuse" class="cookie__refuse">Recusar</button><button type="button" id="cookie-accept">Aceitar</button></span>
   </div>
 
   <script>
@@ -1209,6 +1215,7 @@
       var consentKey = 'limpacondutas_ga4_consent';
       var banner = document.getElementById('cookie-consent');
       var accept = document.getElementById('cookie-accept');
+      var refuse = document.getElementById('cookie-refuse');
 
       function loadAnalytics() {
         if (!GA_ID || GA_ID === 'G-XXXXXXXXXX') return;
@@ -1223,10 +1230,18 @@
         document.head.appendChild(script);
       }
 
-      if (window.localStorage && localStorage.getItem(consentKey) === 'yes') {
+      var saved = window.localStorage ? localStorage.getItem(consentKey) : null;
+      if (saved === 'yes') {
         loadAnalytics();
-      } else if (banner && GA_ID !== 'G-XXXXXXXXXX') {
+      } else if (!saved && banner && GA_ID !== 'G-XXXXXXXXXX') {
         banner.classList.add('is-visible');
+      }
+
+      if (refuse) {
+        refuse.addEventListener('click', function () {
+          if (window.localStorage) localStorage.setItem(consentKey, 'no');
+          if (banner) banner.classList.remove('is-visible');
+        });
       }
 
       if (accept) {
